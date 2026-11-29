@@ -1,0 +1,143 @@
+.gitignore
+  s_a030894f413ba9::t_5f4821144bd125 1-11
+LICENSE
+  s_a030894f413ba9::t_88210d0b2e3103 1-202
+deploy/audit.py
+  s_a030894f413ba9::t_a81995935383e0 1-56
+deploy/common-stack.lock
+  s_a030894f413ba9::t_669b6b8bf3eac1 1-2384
+deploy/decode_profile.py
+  s_a030894f413ba9::t_62e1e643c3fe7a 1-245
+deploy/download.py
+  s_a030894f413ba9::t_1818a982d4bccd 1-50
+deploy/drafter_probe.py
+  s_a030894f413ba9::t_47f33e304bcb4a 1-91
+deploy/evaluate.py
+  s_a030894f413ba9::t_e5f2e3d6361d8c 1-518
+deploy/image.py
+  s_a030894f413ba9::t_0a242ac8df5ba9 1-78
+deploy/kernels.py
+  s_a030894f413ba9::t_e0aea59deb6bf5 1-86
+deploy/launch_check.py
+  s_a030894f413ba9::t_ca908ca90521a5 1-233
+deploy/probe.py
+  s_a030894f413ba9::t_495c7050a07f63 1-55
+deploy/serve.py
+  s_a030894f413ba9::t_6530de1a15dcab 1-90
+deploy/smoke.py
+  s_a030894f413ba9::t_828e79fe09e15b 1-256
+deploy/speculate_check.py
+  s_a030894f413ba9::t_167f7e48946d48 1-339
+docs/arena/DECISIONS.md
+  s_a030894f413ba9::t_ebc943557d7fb6 1-955
+docs/arena/ENGINEERING_LOG.md
+  s_a030894f413ba9::t_e4f29e4aa0222a 1-56
+docs/arena/SUBMISSION.md
+  s_a030894f413ba9::t_ba5ae6b67ae0f9 1-347
+muse/__init__.py
+  s_a030894f413ba9::t_962ce4d5fd8b0d 1
+muse/checkpoint.py
+  s_a030894f413ba9::t_3a9eacd7a2cbfb 1-134
+muse/config.py
+  s_a030894f413ba9::t_d79465df3341a3 1-175
+muse/detokenize.py
+  s_a030894f413ba9::t_0c41cd65952362 1-82
+muse/drafter.py
+  s_a030894f413ba9::t_7089f173e3565e 1-275
+muse/kernels.py
+  s_a030894f413ba9::t_a4440da5d5f5ab 1-340
+muse/launch.py
+  s_a030894f413ba9::t_d038984a8798e8 1-253
+muse/model.py
+  s_a030894f413ba9::t_323a721e16e6aa 1-269
+muse/plan.py
+  s_a030894f413ba9::t_15201c8a2228ee 1-88
+muse/runner.py
+  s_a030894f413ba9::t_a37c64cd3fb082 1-1095
+muse/server.py
+  s_a030894f413ba9::t_b2d5b62d7ee6ad 1-383
+muse/service.py
+  s_a030894f413ba9::t_7113f6df39b5a4 1-198
+muse/speculate.py
+  s_a030894f413ba9::t_bbc11ddcd06761 1-360
+muse/workload.py
+  s_a030894f413ba9::t_5608305b50d921 1-335
+results/README.md
+  s_a030894f413ba9::t_528d5afca2cf25 1-75
+results/bench-high-rate-batch8192.json
+  s_a030894f413ba9::t_c2063de013466b 1-63
+results/bench-high-rate-chunk1024.json
+  s_a030894f413ba9::t_d8f70b7b2a8f4d 1-62
+results/bench-high-rate-chunk4096.json
+  s_a030894f413ba9::t_b565c5678fa67e 1-39
+results/bench-high-rate-chunk512.json
+  s_a030894f413ba9::t_1d793ac020a179 1-82
+results/bench-high-rate-spec.json
+  s_a030894f413ba9::t_b4701914e1e718 1-71
+results/bench-low-rate-chunk4096.json
+  s_a030894f413ba9::t_32cae328b4b51d 1-55
+results/bench-low-rate-spec.json
+  s_a030894f413ba9::t_8952e624ff7344 1-71
+results/calibration-high-rate-subset.json
+  s_a030894f413ba9::t_e9fd0c7a3830e3 1-88
+results/calibration-low-rate-subset.json
+  s_a030894f413ba9::t_4d650f4c2cc9a8 1-88
+results/decode-profile.json
+  s_a030894f413ba9::t_aea72fcf89730d 1-98
+results/dependency-audit.json
+  s_a030894f413ba9::t_aa73b23287cfbd 1-126
+results/launch-check.json
+  s_a030894f413ba9::t_223bfa02403d3b 1-161
+results/parity-high-rate.json
+  s_a030894f413ba9::t_6ea9855ccbd465 1-1759
+results/parity-low-rate.json
+  s_a030894f413ba9::t_f82db62acffbdf 1-901
+results/prefix-reuse-high-rate.json
+  s_a030894f413ba9::t_8285267234b741 1-127
+results/prefix-reuse-low-rate.json
+  s_a030894f413ba9::t_62052bf30056f6 1-76
+results/smoke-development.json
+  s_a030894f413ba9::t_691bba58931dc5 1-166
+results/speculation-conditioning.json
+  s_a030894f413ba9::t_bdae9201dbbbfc 1-96
+results/speculation-parity.json
+  s_a030894f413ba9::t_23d402bd08effa 1-77
+scripts/build_env.sh
+  s_a030894f413ba9::t_be032f1a3bcc71 1-45
+scripts/make_calibration_subset.py
+  s_a030894f413ba9::t_edb87a8ca88974 1-92
+scripts/publish_calibration.py
+  s_a030894f413ba9::t_6b72b4c2b530f8 1-101
+tests/conftest.py
+  s_a030894f413ba9::t_f9b3cdd2ca94c7 1-8
+tests/test_detokenize.py
+  s_a030894f413ba9::t_dd36a7da769fa1 1-78
+tests/test_plan.py
+  s_a030894f413ba9::t_cfec377f6e7f70 1-72
+tests/test_speculate.py
+  s_a030894f413ba9::t_a16f06083a649e 1-172
+tests/test_workload.py
+  s_a030894f413ba9::t_aefd79c375e147 1-77
+README.md
+  s_a030894f413ba9::t_d8b12001ab8651 1-141
+docs/arena/README.md
+  s_a030894f413ba9::t_eec3fb2bcc9bf6 1-18
+pyproject.toml
+  s_a030894f413ba9::t_6bce2958850e4f 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "532eee0ba93c963f30c49d0cd0af9e3056fc472f",
+  "prompts": {},
+  "sessions": {
+    "s_a030894f413ba9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "05a742f6-4386-42f2-9dc4-7cff83e53362",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "r-chong <dev.reese.chong@gmail.com>"
+    }
+  }
+}
