@@ -1,0 +1,1759 @@
+{
+  "run": {
+    "id": "CPU compare job; traces from ap-0ocel3M08BsO9iOXdHovi8 and the 09:12 speculation-on replay",
+    "utc": "2026-11-27T16:30Z",
+    "what": "grader.parity reproduced verbatim on two stored traces: does the speculation-on reply match the engine's own speculation-off reply token for token? grader.grade returns status=speculation_parity_unverified and score=None when it does not.",
+    "schedule": "high rate 4.5 req/s, 242 requests",
+    "command": "modal run deploy/evaluate.py::spec_parity --off high-rate-chunk1024 --on high-rate-spec",
+    "protocol": "protocol.md: 'Exact token equality with the engine's own speculation-off output is not required'. The pinned grader requires it. See the 16:30 DECISIONS.md entry.",
+    "note": "on_mode reads 'off' because grader.make_trace was called with a hardcoded mode until commit 899c2b0, after this replay; the run was genuinely speculative (see results/bench-*-spec.json)."
+  },
+  "verdict": {
+    "parity_passes": false,
+    "diverging_requests": 39,
+    "compared": 242,
+    "errors": [],
+    "finish_reason_mismatches": [],
+    "off_output_tokens": 21344,
+    "on_output_tokens": 21344,
+    "identical_prefix_tokens": 18606,
+    "identical_prefix_fraction": 0.87172,
+    "first_divergence_hazard_per_token": 0.002096,
+    "protocol_reference_band": "0.0030 to 0.0042, limit 0.005"
+  },
+  "requests": [
+    {
+      "id": "dev-0000-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0000-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 130,
+      "shared_prefix_fraction": 0.6771
+    },
+    {
+      "id": "dev-0001-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0002-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0003-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0004-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0005-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0006-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0007-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 67,
+      "shared_prefix_fraction": 0.4188
+    },
+    {
+      "id": "dev-0008-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 61,
+      "shared_prefix_fraction": 0.3177
+    },
+    {
+      "id": "dev-0008-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 183,
+      "shared_prefix_fraction": 0.9531
+    },
+    {
+      "id": "dev-0008-t2-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0009-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0010-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0011-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0012-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0013-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0014-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 53,
+      "shared_prefix_fraction": 0.276
+    },
+    {
+      "id": "dev-0014-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 92,
+      "shared_prefix_fraction": 0.4792
+    },
+    {
+      "id": "dev-0014-t2-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 38,
+      "shared_prefix_fraction": 0.1979
+    },
+    {
+      "id": "dev-0015-t0-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0015-t1-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0015-t2-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0016-t0-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0016-t1-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0016-t2-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0017-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0018-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0019-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0020-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0021-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0022-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 184,
+      "shared_prefix_fraction": 0.9583
+    },
+    {
+      "id": "dev-0022-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0023-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0024-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0025-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 108,
+      "shared_prefix_fraction": 0.5625
+    },
+    {
+      "id": "dev-0025-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 67,
+      "shared_prefix_fraction": 0.349
+    },
+    {
+      "id": "dev-0025-t2-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 131,
+      "shared_prefix_fraction": 0.6823
+    },
+    {
+      "id": "dev-0026-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0027-t0-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0027-t1-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0027-t2-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": 23,
+      "shared_prefix_fraction": 0.3594
+    },
+    {
+      "id": "dev-0028-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 3,
+      "shared_prefix_fraction": 0.0156
+    },
+    {
+      "id": "dev-0028-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 183,
+      "shared_prefix_fraction": 0.9531
+    },
+    {
+      "id": "dev-0029-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0030-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0031-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0032-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0033-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0034-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0035-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0036-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 162,
+      "shared_prefix_fraction": 0.8438
+    },
+    {
+      "id": "dev-0036-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0037-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0038-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 123,
+      "shared_prefix_fraction": 0.7688
+    },
+    {
+      "id": "dev-0039-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0040-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 142,
+      "shared_prefix_fraction": 0.8875
+    },
+    {
+      "id": "dev-0041-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0042-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0043-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0044-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0045-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0046-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0047-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0048-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0049-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0050-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0051-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0052-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0053-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0054-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0055-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0056-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0057-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0058-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0059-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0060-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0061-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0062-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0063-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0064-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0065-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0066-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0067-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0068-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0069-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0070-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0070-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 105,
+      "shared_prefix_fraction": 0.5469
+    },
+    {
+      "id": "dev-0070-t2-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 85,
+      "shared_prefix_fraction": 0.4427
+    },
+    {
+      "id": "dev-0071-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0072-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0073-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0074-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0075-t0-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0075-t1-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0076-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0077-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0078-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0079-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0080-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0081-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0082-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0083-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 75,
+      "shared_prefix_fraction": 0.4688
+    },
+    {
+      "id": "dev-0084-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0085-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 92,
+      "shared_prefix_fraction": 0.4792
+    },
+    {
+      "id": "dev-0085-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0085-t2-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 131,
+      "shared_prefix_fraction": 0.6823
+    },
+    {
+      "id": "dev-0086-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0087-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0088-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0089-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0090-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0091-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 136,
+      "shared_prefix_fraction": 0.85
+    },
+    {
+      "id": "dev-0092-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0093-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0094-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0095-t0-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0095-t1-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": 13,
+      "shared_prefix_fraction": 0.2031
+    },
+    {
+      "id": "dev-0095-t2-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0096-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 68,
+      "shared_prefix_fraction": 0.3542
+    },
+    {
+      "id": "dev-0096-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 91,
+      "shared_prefix_fraction": 0.474
+    },
+    {
+      "id": "dev-0096-t2-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0097-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0098-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0099-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 106,
+      "shared_prefix_fraction": 0.6625
+    },
+    {
+      "id": "dev-0100-t0-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0100-t1-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0100-t2-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0101-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0102-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0103-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0104-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0105-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0106-t0-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0106-t1-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0107-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0108-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0108-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0109-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0110-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0111-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0112-t0-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": 56,
+      "shared_prefix_fraction": 0.875
+    },
+    {
+      "id": "dev-0112-t1-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0112-t2-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0113-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0114-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0115-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0116-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0117-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0118-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0119-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0119-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 190,
+      "shared_prefix_fraction": 0.9896
+    },
+    {
+      "id": "dev-0120-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0121-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0122-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0123-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 97,
+      "shared_prefix_fraction": 0.6062
+    },
+    {
+      "id": "dev-0124-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0125-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0126-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0127-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0128-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0129-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0130-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0130-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 119,
+      "shared_prefix_fraction": 0.6198
+    },
+    {
+      "id": "dev-0131-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0132-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 136,
+      "shared_prefix_fraction": 0.85
+    },
+    {
+      "id": "dev-0133-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0134-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0135-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 93,
+      "shared_prefix_fraction": 0.5813
+    },
+    {
+      "id": "dev-0136-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0137-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0138-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 6,
+      "shared_prefix_fraction": 0.0312
+    },
+    {
+      "id": "dev-0138-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0138-t2-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0139-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0140-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0141-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0142-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0143-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0144-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0145-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0146-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0147-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 167,
+      "shared_prefix_fraction": 0.8698
+    },
+    {
+      "id": "dev-0147-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0147-t2-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0148-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0149-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0150-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0151-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0152-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 162,
+      "shared_prefix_fraction": 0.8438
+    },
+    {
+      "id": "dev-0152-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 113,
+      "shared_prefix_fraction": 0.5885
+    },
+    {
+      "id": "dev-0153-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0154-t0-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0154-t1-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 119,
+      "shared_prefix_fraction": 0.6198
+    },
+    {
+      "id": "dev-0155-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0156-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0157-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0158-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0159-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0160-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0161-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0162-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0163-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 136,
+      "shared_prefix_fraction": 0.85
+    },
+    {
+      "id": "dev-0164-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0165-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0166-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0167-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0168-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0169-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0170-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0171-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0172-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0173-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0174-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0175-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0176-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0177-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0178-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0179-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0180-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0181-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0182-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0183-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0184-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0185-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0186-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0187-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0188-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0189-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0190-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0191-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0192-t0-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0193-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0194-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0195-t0-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0195-t1-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0195-t2-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0196-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0197-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0198-t0-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0198-t1-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0199-t0-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    }
+  ]
+}

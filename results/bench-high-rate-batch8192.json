@@ -1,0 +1,63 @@
+{
+  "label": "high-rate-batch8192",
+  "kernels": {
+    "abi": "v1-h100-sm90a-py312-cuda13.3.1-torch2.15.0cu132-fi0.7.1-triton3.9.0",
+    "flashinfer_modules_restored": "5",
+    "flashinfer_modules_published": "5"
+  },
+  "load_seconds": 32.66,
+  "model_gib": 51.89,
+  "cache_slabs": 8176,
+  "cache_gib": 19.46,
+  "graph_seconds": 11.82,
+  "workload_reused_from": "/out/workloads/high-rate-dev.json",
+  "workload_sha256": "05bd7d13d0ed0122567cf503c8341896422727ba459d0d2c4f487242dcf783b8",
+  "workload": {
+    "requests": 242,
+    "categories": {
+      "chat": 42,
+      "function_call": 144,
+      "math": 29,
+      "long_multi_turn": 27
+    },
+    "window_s": 51.52,
+    "offered_rate": 4.697,
+    "prompt_tokens_total": 173181,
+    "prompt_tokens_min": 72,
+    "prompt_tokens_median": 78,
+    "prompt_tokens_max": 8839,
+    "max_tokens_total": 21344
+  },
+  "replay_seconds": 55.965,
+  "trace_path": "/out/traces/high-rate-batch8192.json",
+  "summary": {
+    "errors": [],
+    "measured": 242,
+    "output_tokens": 21344,
+    "ttft_ms": {
+      "mean": 183.41,
+      "p50": 95.88,
+      "p90": 441.08,
+      "p99": 1099.76
+    },
+    "tpot_ms": {
+      "mean": 54.22,
+      "p50": 52.64,
+      "p90": 76.17,
+      "p99": 92.88
+    },
+    "normalized_latency_geomean": 1.0385,
+    "share_meeting_targets": 0.4256
+  },
+  "engine_metrics": "<resin._resin.EngineMetrics object at 0x359094f0>",
+  "mode": "off",
+  "speculation": null,
+  "prefix_cache_stats": null,
+  "run": {
+    "utc": "2026-11-27T09:20Z",
+    "gpu": "NVIDIA H100 80GB HBM3 (sm90)",
+    "configuration": "speculation off, prefix reuse off, prefill chunk 1024, max_batch_tokens 8192, max_num_seqs 64",
+    "workload": "high-rate-dev schedule replayed verbatim",
+    "verdict": "Rejected. A wider batch token budget packs more prefill into one step, which lengthens the gap between decode steps rather than shrinking total prefill time: TPOT mean rises from 45.1 to 54.2 ms against a 50 ms target, and the share of requests meeting both targets falls from 0.632 to 0.426. The committed default of 2048 stands."
+  }
+}

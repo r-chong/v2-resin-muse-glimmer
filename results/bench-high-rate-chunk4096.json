@@ -1,0 +1,39 @@
+{
+  "label": "high-rate-dev",
+  "note": "summary recomputed from the stored trace and workload: the Modal client lost this run's return value to a log timeout. deploy/evaluate.py now writes every report to the results volume.",
+  "workload_sha256": "05bd7d13d0ed0122567cf503c8341896422727ba459d0d2c4f487242dcf783b8",
+  "workload": {
+    "requests": 242,
+    "window_s": 51.46,
+    "offered_rate": 4.703,
+    "prompt_tokens_total": 173181,
+    "max_tokens_total": 21344
+  },
+  "summary": {
+    "errors": [],
+    "measured": 242,
+    "output_tokens": 21344,
+    "ttft_ms": {
+      "mean": 206.68,
+      "p50": 54.63,
+      "p90": 620.05,
+      "p99": 1021.72
+    },
+    "tpot_ms": {
+      "mean": 41.31,
+      "p50": 39.29,
+      "p90": 58.67,
+      "p99": 74.83
+    },
+    "normalized_latency_geomean": 0.8914,
+    "share_meeting_targets": 0.624
+  },
+  "run": {
+    "id": "ap-nPZpghE8NHio90GgWA74Z2",
+    "utc": "2026-11-27T08:40Z",
+    "gpu": "NVIDIA H100 80GB HBM3 (sm90)",
+    "configuration": "speculation off, cross-request prefix reuse off, prefill chunk 4096 (= max batch tokens), max_num_seqs 64",
+    "workload": "development prompts rendered with the checkpoint chat template, seed 42",
+    "client": "shared grader client (grader.replay) in-process over loopback HTTP"
+  }
+}

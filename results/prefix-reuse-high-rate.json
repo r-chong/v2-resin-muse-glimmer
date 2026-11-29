@@ -1,0 +1,127 @@
+{
+  "diagnostic": "cross-request prefix reuse, enabled versus disabled, high rate",
+  "method": "protocol.md requires this reuse-on/reuse-off diagnostic on the low-rate schedule and on the first high-rate schedule (arrival seed 42). The same frozen build replays the identical high-rate schedule (workload_sha256 below, the same 242-request arrival order as the scored high-rate runs) on one H100, speculation off, with per-request caching unchanged in both modes. A fresh server, the same warmup requests and a prefix-cache reset precede each replay. Reuse-on was measured twice, in two separate sessions on different physical GPUs, to bound run-to-run variation.",
+  "workload_sha256": "05bd7d13d0ed0122567cf503c8341896422727ba459d0d2c4f487242dcf783b8",
+  "same_workload": true,
+  "offered_rate_per_s": 4.5,
+  "reuse_disabled": {
+    "errors": [],
+    "measured": 242,
+    "output_tokens": 21344,
+    "ttft_ms": {
+      "mean": 175.56,
+      "p50": 64.37,
+      "p90": 512.36,
+      "p99": 1117.21
+    },
+    "tpot_ms": {
+      "mean": 45.11,
+      "p50": 42.83,
+      "p90": 65.44,
+      "p99": 83.39
+    },
+    "normalized_latency_geomean": 0.8884,
+    "share_meeting_targets": 0.6322,
+    "run": "ap-0ocel3M08BsO9iOXdHovi8"
+  },
+  "reuse_enabled": {
+    "errors": [],
+    "measured": 242,
+    "output_tokens": 21344,
+    "ttft_ms": {
+      "mean": 94.65,
+      "p50": 62.35,
+      "p90": 179.72,
+      "p99": 406.64
+    },
+    "tpot_ms": {
+      "mean": 35.32,
+      "p50": 34.47,
+      "p90": 41.79,
+      "p99": 45.86
+    },
+    "normalized_latency_geomean": 0.7055,
+    "share_meeting_targets": 0.9835,
+    "run": "ap-WskaO6vF8e2PFViN",
+    "prefix_cache_stats": [
+      100,
+      213,
+      79,
+      50
+    ]
+  },
+  "reuse_enabled_replicate": {
+    "errors": [],
+    "measured": 242,
+    "output_tokens": 21344,
+    "ttft_ms": {
+      "mean": 89.47,
+      "p50": 58.15,
+      "p90": 169.75,
+      "p99": 401.68
+    },
+    "tpot_ms": {
+      "mean": 33.6,
+      "p50": 32.8,
+      "p90": 39.85,
+      "p99": 46.41
+    },
+    "normalized_latency_geomean": 0.6707,
+    "share_meeting_targets": 0.9711,
+    "run": "earlier session, app id not captured",
+    "prefix_cache_stats": [
+      93,
+      213,
+      79,
+      50
+    ]
+  },
+  "speedup_with_reuse": 1.2592,
+  "speedup_with_reuse_replicate": 1.3246,
+  "share_meeting_targets": {
+    "reuse_disabled": 0.6322,
+    "reuse_enabled": 0.9835,
+    "reuse_enabled_replicate": 0.9711
+  },
+  "first_token_latency_ms": {
+    "reuse_disabled": {
+      "mean": 175.56,
+      "p50": 64.37,
+      "p90": 512.36,
+      "p99": 1117.21
+    },
+    "reuse_enabled": {
+      "mean": 94.65,
+      "p50": 62.35,
+      "p90": 179.72,
+      "p99": 406.64
+    },
+    "reuse_enabled_replicate": {
+      "mean": 89.47,
+      "p50": 58.15,
+      "p90": 169.75,
+      "p99": 401.68
+    }
+  },
+  "token_parity": {
+    "note": "protocol.md applies the BF16 correctness gate to both traces and does not require the two modes to emit identical tokens. Reuse changes where a prompt's chunk boundaries fall, so it changes BF16 rounding in the same way speculation does.",
+    "reuse_enabled_vs_disabled": {
+      "compared": 242,
+      "requests_with_differing_tokens": 51,
+      "share": 0.2107,
+      "identical_prefix_fraction": 0.834052,
+      "finish_reason_mismatches": 0,
+      "errors": 0,
+      "report": "/out/reports/parity-high-rate-chunk1024-vs-high-rate-reuse-v2.json"
+    },
+    "replicate_vs_disabled": {
+      "compared": 242,
+      "requests_with_differing_tokens": 46,
+      "share": 0.1901,
+      "identical_prefix_fraction": 0.838877,
+      "finish_reason_mismatches": 0,
+      "errors": 0
+    }
+  },
+  "note": "Reuse is worth far more at high rate (1.26-1.33x) than at low rate (1.04x, results/prefix-reuse-low-rate.json). This schedule carries roughly 218k prompt tokens against 21,344 generated ones, so prefill is about ten times the token volume of decode and removing repeated prefill is the dominant lever. It lifts the share of requests meeting both HLS targets from 0.632 to 0.97-0.98. Reuse is off in the headline engine-only configuration, as protocol.md prescribes."
+}

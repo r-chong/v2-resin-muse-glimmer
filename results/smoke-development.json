@@ -1,0 +1,166 @@
+{
+  "load_seconds": 28.2,
+  "model_gib": 51.89,
+  "cache_slabs": 8281,
+  "cache_gib": 19.71,
+  "sliding_page_capacity": 34,
+  "graph_seconds": 50.09,
+  "graph_shapes": {
+    "decode": [
+      [
+        1,
+        512
+      ],
+      [
+        2,
+        512
+      ],
+      [
+        3,
+        512
+      ],
+      [
+        4,
+        512
+      ],
+      [
+        6,
+        512
+      ],
+      [
+        8,
+        512
+      ],
+      [
+        12,
+        512
+      ],
+      [
+        16,
+        512
+      ],
+      [
+        24,
+        512
+      ],
+      [
+        32,
+        512
+      ],
+      [
+        48,
+        512
+      ],
+      [
+        64,
+        512
+      ]
+    ],
+    "prefill": []
+  },
+  "engine": {
+    "token_ids": [
+      328,
+      19669,
+      200023,
+      45,
+      112424,
+      7790,
+      220,
+      30,
+      91316,
+      323,
+      10950,
+      26653,
+      341,
+      6722,
+      511,
+      2639
+    ],
+    "expected_token_ids": [
+      328,
+      19669,
+      200023,
+      45,
+      112424,
+      7790,
+      220,
+      30,
+      91316,
+      323,
+      10950,
+      26653,
+      341,
+      6722,
+      511,
+      2639
+    ],
+    "match": true,
+    "finish_reason": "length",
+    "committed_equals_events": true,
+    "committed": "same"
+  },
+  "long": {
+    "count": 96,
+    "finish_reason": "length",
+    "prefix_matches": true,
+    "text": " to=selfA robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts in total does it take?\n\nA robe takes 2 bolts of blue fiber and half that much white fiber.\n\n2 bolts blue, half that much white = 1 bolt white? Half that much = 1 bolt.\n\nTotal = 3 bolts.\n\nIf half that much white fiber = half a bolt? Wait \"half that much white fiber\" could be half of "
+  },
+  "concurrent": {
+    "all_match": true
+  },
+  "eos": {
+    "count": 512,
+    "finish_reason": "length",
+    "last_token": 1574
+  },
+  "replay": {
+    "contract": "ok",
+    "token_ids": [
+      328,
+      19669,
+      200023,
+      45,
+      112424,
+      7790,
+      220,
+      30,
+      91316,
+      323,
+      10950,
+      26653,
+      341,
+      6722,
+      511,
+      2639
+    ],
+    "text": " to=selfA robe takes 2 bolts of blue fiber and half that much",
+    "expected_text": " to=selfA robe takes 2 bolts of blue fiber and half that much",
+    "text_match": true,
+    "token_match": true,
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 82,
+      "completion_tokens": 16,
+      "total_tokens": 98
+    },
+    "usage_match": true,
+    "error": null,
+    "ttft_ms": 32.14
+  },
+  "decode_probe": {
+    "requests": 32,
+    "tokens": 4096,
+    "seconds": 3.24,
+    "tokens_per_second": 1264.1
+  },
+  "engine_metrics": "<resin._resin.EngineMetrics object at 0x1481c960>",
+  "run": {
+    "id": "ap-lj2x7KrRLitChqrFspT1D9",
+    "utc": "2026-11-27T06:41Z",
+    "gpu_uuid": "GPU-708e9e33-d4c9-826a-2f8f-1e912f7b336f",
+    "hardware": "NVIDIA H100 80GB HBM3 (sm90), Modal muse-glimmer-resin",
+    "configuration": "speculation off, cross-request prefix reuse off",
+    "fixture": "/shared/fixtures/development-smoke.json"
+  }
+}

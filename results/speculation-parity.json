@@ -1,0 +1,77 @@
+{
+  "check": "DFlash speculative decode against target-only decode",
+  "method": "One H100, one loaded checkpoint and drafter. The drafter is detached and reattached in the same process, so both modes share the weights, the KV pool and the prompt. 192 greedy tokens from the development fixture's prompt.",
+  "run": {
+    "id": "ap-nyGkiEepSB2nMbirRMafrw",
+    "utc": "2026-11-27T09:05Z",
+    "gpu": "NVIDIA H100 80GB HBM3 (sm90)",
+    "draft_tokens": 15,
+    "drafter_context_tokens": 1024,
+    "max_num_seqs": 16
+  },
+  "memory_gib": {
+    "target_weights": 51.89,
+    "drafter_context_ring": 0.313,
+    "kv_pool": 14.61
+  },
+  "target_only": {
+    "label": "target-only",
+    "finish_reason": "length",
+    "seconds": 6.041,
+    "tokens_per_second": 31.8
+  },
+  "speculative": {
+    "label": "speculative",
+    "finish_reason": "length",
+    "seconds": 2.567,
+    "tokens_per_second": 74.8
+  },
+  "speedup_vs_target_only": 2.353,
+  "acceptance": {
+    "blocks": 31,
+    "drafts": 465,
+    "accepted": 161,
+    "emitted": 192,
+    "acceptance_rate": 0.3462,
+    "tokens_per_block": 6.194
+  },
+  "fixture": {
+    "expected_token_ids": [
+      328,
+      19669,
+      200023,
+      45,
+      112424,
+      7790,
+      220,
+      30,
+      91316,
+      323,
+      10950,
+      26653,
+      341,
+      6722,
+      511,
+      2639
+    ],
+    "baseline_prefix_match": true,
+    "speculative_prefix_match": true
+  },
+  "parity": {
+    "identical": false,
+    "first_divergence": 110,
+    "baseline_length": 192,
+    "speculative_length": 192
+  },
+  "divergence_note": "Both modes reproduce the fixture's 16 verified reference tokens exactly. Over 192 tokens the two sequences first differ at index 110 - the same index as an earlier run whose drafter conditioning was different enough to give 13.7% acceptance instead of 34.6%, so the divergence does not track block boundaries and is not an acceptance, commit or rollback fault. It is the BF16 rounding difference protocol.md anticipates: 'verifying a draft block in one pass changes BF16 rounding', and exact equality with speculation-off output is explicitly not required. The grader counts a mismatch only where the emitted token's reference logit is strictly below the reference maximum, so a true tie costs nothing.",
+  "concurrency": {
+    "rows": 4,
+    "identical_to_baseline": false,
+    "lengths": [
+      192,
+      192,
+      192,
+      192
+    ]
+  }
+}

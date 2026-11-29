@@ -1,0 +1,98 @@
+{
+  "copy_bandwidth_gbs": 2938.4,
+  "load_seconds": 52.84,
+  "projection_weight_gib": 49.38,
+  "model_gib": 51.89,
+  "decode": [
+    {
+      "rows": 1,
+      "prefill_seconds": 141.8984,
+      "decode_seconds": 0.8766,
+      "step_ms": 22.476,
+      "output_tokens_per_second": 44.5,
+      "projection_ms": 19.73,
+      "projection_share": 0.878,
+      "projection_efficiency_vs_floor": 0.915
+    },
+    {
+      "rows": 4,
+      "prefill_seconds": 0.0547,
+      "decode_seconds": 0.9015,
+      "step_ms": 23.116,
+      "output_tokens_per_second": 173.0,
+      "projection_ms": 20.002,
+      "projection_share": 0.865,
+      "projection_efficiency_vs_floor": 0.902
+    },
+    {
+      "rows": 8,
+      "prefill_seconds": 0.0549,
+      "decode_seconds": 0.9131,
+      "step_ms": 23.412,
+      "output_tokens_per_second": 341.7,
+      "projection_ms": 20.091,
+      "projection_share": 0.858,
+      "projection_efficiency_vs_floor": 0.898
+    },
+    {
+      "rows": 16,
+      "prefill_seconds": 0.0575,
+      "decode_seconds": 0.9403,
+      "step_ms": 24.11,
+      "output_tokens_per_second": 663.6,
+      "projection_ms": 20.244,
+      "projection_share": 0.84,
+      "projection_efficiency_vs_floor": 0.891
+    },
+    {
+      "rows": 32,
+      "prefill_seconds": 0.0571,
+      "decode_seconds": 0.948,
+      "step_ms": 24.307,
+      "output_tokens_per_second": 1316.5,
+      "projection_ms": 19.806,
+      "projection_share": 0.815,
+      "projection_efficiency_vs_floor": 0.911
+    },
+    {
+      "rows": 64,
+      "prefill_seconds": 0.056,
+      "decode_seconds": 1.0485,
+      "step_ms": 26.885,
+      "output_tokens_per_second": 2380.5,
+      "projection_ms": 20.919,
+      "projection_share": 0.778,
+      "projection_efficiency_vs_floor": 0.863
+    }
+  ],
+  "prefill": [
+    {
+      "prompt_tokens": 512,
+      "ttft_ms": 56.71,
+      "input_tokens_per_second": 9028.3
+    },
+    {
+      "prompt_tokens": 1024,
+      "ttft_ms": 95.96,
+      "input_tokens_per_second": 10671.6
+    },
+    {
+      "prompt_tokens": 2048,
+      "ttft_ms": 182.72,
+      "input_tokens_per_second": 11208.7
+    },
+    {
+      "prompt_tokens": 4096,
+      "ttft_ms": 360.39,
+      "input_tokens_per_second": 11365.5
+    }
+  ],
+  "projection_bandwidth_floor_ms": 18.044,
+  "run": {
+    "id": "ap-9jd5ZQYbcNyHNxLiU90DB6",
+    "utc": "2026-11-27T06:51Z",
+    "gpu": "NVIDIA H100 80GB HBM3 (sm90)",
+    "note": "rows=1 prefill_seconds includes first-use FlashInfer JIT compilation of the eager prefill path",
+    "configuration": "speculation off, prefill chunk 4096, 512-token prompts"
+  }
+}

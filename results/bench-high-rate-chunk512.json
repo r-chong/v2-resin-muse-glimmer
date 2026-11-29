@@ -1,0 +1,82 @@
+{
+  "run": {
+    "id": "ap-EZqrkfAOm1VVNO8PrczY44",
+    "utc": "2026-11-27T16:08Z",
+    "gpu": "NVIDIA H100 80GB HBM3 (sm90)",
+    "configuration": "speculation OFF, cross-request prefix reuse OFF, prefill_chunk_size 512, max_batch_tokens 1024",
+    "schedule": "high rate, 4.5 req/s, 242 requests, same workload_sha256 as the scored high-rate runs",
+    "command": "modal run deploy/evaluate.py::bench --label high-rate-chunk512 --rate 4.5 --count 242 --workload-label high-rate-dev --prefill-chunk-size 512 --max-batch-tokens 1024",
+    "verdict": "REJECTED. Optimization round three. Shorter prefill steps were meant to trade TTFT headroom for the TPOT that misses targets at high rate. TPOT got worse instead (46.85 against 45.11 ms): the schedule carries ~218k prompt tokens against 21,344 generated ones, so it is prefill-volume- limited and more, smaller steps cost more fixed overhead than finer interleaving saves. The committed 1024/2048 default is now bracketed by measurement on both sides (512 and 4096 for the chunk, 1024 and 8192 for the budget). The 4% margin is within the ~5% run-to-run spread measured in results/prefix-reuse-high-rate.json, so this is 'no improvement' rather than a measured loss.",
+    "comparison": {
+      "chunk512_batch1024": {
+        "normalized_latency_geomean": 0.9276,
+        "share_meeting_targets": 0.6116,
+        "tpot_mean_ms": 46.85
+      },
+      "chunk1024_batch2048_default": {
+        "normalized_latency_geomean": 0.8884,
+        "share_meeting_targets": 0.6322,
+        "tpot_mean_ms": 45.11
+      },
+      "chunk1024_batch8192": {
+        "normalized_latency_geomean": 1.0385,
+        "share_meeting_targets": 0.426,
+        "tpot_mean_ms": 54.2
+      }
+    }
+  },
+  "label": "high-rate-chunk512",
+  "kernels": {
+    "abi": "v1-h100-sm90a-py312-cuda13.3.1-torch2.15.0cu132-fi0.7.1-triton3.9.0",
+    "flashinfer_modules_restored": "5",
+    "flashinfer_modules_published": "5"
+  },
+  "load_seconds": 24.18,
+  "model_gib": 51.89,
+  "cache_slabs": 8360,
+  "cache_gib": 19.9,
+  "graph_seconds": 3.14,
+  "workload_reused_from": "/out/workloads/high-rate-dev.json",
+  "workload_sha256": "05bd7d13d0ed0122567cf503c8341896422727ba459d0d2c4f487242dcf783b8",
+  "workload": {
+    "requests": 242,
+    "categories": {
+      "chat": 42,
+      "function_call": 144,
+      "math": 29,
+      "long_multi_turn": 27
+    },
+    "window_s": 51.52,
+    "offered_rate": 4.697,
+    "prompt_tokens_total": 173181,
+    "prompt_tokens_min": 72,
+    "prompt_tokens_median": 78,
+    "prompt_tokens_max": 8839,
+    "max_tokens_total": 21344
+  },
+  "replay_seconds": 55.877,
+  "trace_path": "/out/traces/high-rate-chunk512.json",
+  "summary": {
+    "errors": [],
+    "measured": 242,
+    "output_tokens": 21344,
+    "ttft_ms": {
+      "mean": 170.75,
+      "p50": 65.31,
+      "p90": 592.26,
+      "p99": 1136.31
+    },
+    "tpot_ms": {
+      "mean": 46.85,
+      "p50": 44.38,
+      "p90": 68.77,
+      "p99": 88.26
+    },
+    "normalized_latency_geomean": 0.9276,
+    "share_meeting_targets": 0.6116
+  },
+  "engine_metrics": "<resin._resin.EngineMetrics object at 0x352793c0>",
+  "mode": "off",
+  "speculation": null,
+  "prefix_cache_stats": null
+}

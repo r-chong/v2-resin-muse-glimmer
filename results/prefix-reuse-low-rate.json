@@ -1,0 +1,76 @@
+{
+  "diagnostic": "cross-request prefix reuse, enabled versus disabled",
+  "method": "The same frozen build replays the identical low-rate schedule (workload_sha256 below) on one H100, speculation off, with per-request caching unchanged in both modes. A fresh server, the same warmup requests and a prefix-cache reset precede each replay.",
+  "workload_sha256": "4ef28454c5c87073ef3443bc4d83210caf784ebd986aa15fbb337fd74b016191",
+  "same_workload": true,
+  "reuse_disabled": {
+    "run": "ap-9B7beryMwNjOROJeONVaHP",
+    "errors": [],
+    "measured": 120,
+    "output_tokens": 10688,
+    "ttft_ms": {
+      "mean": 118.93,
+      "p50": 52.45,
+      "p90": 393.36,
+      "p99": 726.74
+    },
+    "tpot_ms": {
+      "mean": 25.41,
+      "p50": 23.95,
+      "p90": 29.91,
+      "p99": 42.9
+    },
+    "normalized_latency_geomean": 0.5267,
+    "share_meeting_targets": 0.975
+  },
+  "reuse_enabled": {
+    "run": "ap-xWBjTVxggtmGJaIYCgeMW9",
+    "errors": [],
+    "measured": 120,
+    "output_tokens": 10688,
+    "ttft_ms": {
+      "mean": 89.57,
+      "p50": 49.96,
+      "p90": 194.06,
+      "p99": 513.1
+    },
+    "tpot_ms": {
+      "mean": 25.16,
+      "p50": 24.2,
+      "p90": 27.63,
+      "p99": 39.03
+    },
+    "normalized_latency_geomean": 0.5051,
+    "share_meeting_targets": 0.9917
+  },
+  "speedup_with_reuse": 1.0428,
+  "first_token_latency_ms": {
+    "reuse_disabled": {
+      "mean": 118.93,
+      "p50": 52.45,
+      "p90": 393.36,
+      "p99": 726.74
+    },
+    "reuse_enabled": {
+      "mean": 89.57,
+      "p50": 49.96,
+      "p90": 194.06,
+      "p99": 513.1
+    }
+  },
+  "token_parity": {
+    "compared": 120,
+    "requests_with_differing_tokens": 34,
+    "share": 0.2833,
+    "examples": [
+      "dev-0003-chat",
+      "dev-0005-chat",
+      "dev-0009-function_call",
+      "dev-0011-chat",
+      "dev-0012-chat",
+      "dev-0015-chat"
+    ],
+    "interpretation": "Reuse is not expected to be bit-identical: a cached continuation and a fresh chunked prefill reach the same logits through different kernel shapes, so BF16 ties can resolve differently, and one flipped token re-rolls the rest of a reply. The observed 28 % of replies is what this engine's own 0.30-0.42 % per-token teacher-forced mismatch rate predicts over ~89-token replies, so both traces are held to the BF16 gate independently rather than to each other."
+  },
+  "note": "Both replays produced 120 measured requests, zero errors and the same 10 688 output tokens."
+}

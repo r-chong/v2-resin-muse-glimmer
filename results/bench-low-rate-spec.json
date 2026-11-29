@@ -1,0 +1,71 @@
+{
+  "label": "low-rate-spec",
+  "kernels": {
+    "abi": "v1-h100-sm90a-py312-cuda13.3.1-torch2.15.0cu132-fi0.7.1-triton3.9.0",
+    "flashinfer_modules_restored": "5",
+    "flashinfer_modules_published": "5"
+  },
+  "load_seconds": 23.98,
+  "model_gib": 51.89,
+  "cache_slabs": 5422,
+  "cache_gib": 12.91,
+  "graph_seconds": 0.0,
+  "workload_reused_from": "/out/workloads/low-rate-dev.json",
+  "workload_sha256": "4ef28454c5c87073ef3443bc4d83210caf784ebd986aa15fbb337fd74b016191",
+  "workload": {
+    "requests": 120,
+    "categories": {
+      "function_call": 72,
+      "chat": 22,
+      "long_multi_turn": 12,
+      "math": 14
+    },
+    "window_s": 109.17,
+    "offered_rate": 1.099,
+    "prompt_tokens_total": 81332,
+    "prompt_tokens_min": 72,
+    "prompt_tokens_median": 77,
+    "prompt_tokens_max": 10224,
+    "max_tokens_total": 10688
+  },
+  "replay_seconds": 111.337,
+  "trace_path": "/out/traces/low-rate-spec.json",
+  "summary": {
+    "errors": [],
+    "measured": 120,
+    "output_tokens": 10688,
+    "ttft_ms": {
+      "mean": 120.17,
+      "p50": 55.75,
+      "p90": 366.06,
+      "p99": 677.48
+    },
+    "tpot_ms": {
+      "mean": 9.96,
+      "p50": 7.3,
+      "p90": 20.04,
+      "p99": 28.17
+    },
+    "normalized_latency_geomean": 0.2611,
+    "share_meeting_targets": 0.9583
+  },
+  "engine_metrics": "<resin._resin.EngineMetrics object at 0x221110d0>",
+  "mode": "on",
+  "speculation": {
+    "draft_tokens": 15,
+    "blocks": 3234,
+    "drafts": 48510,
+    "accepted": 8832,
+    "emitted": 12066,
+    "acceptance_rate": 0.18206555349412493
+  },
+  "prefix_cache_stats": null,
+  "run": {
+    "id": "ap-PxWkiCZYc9xXQvM9peaCgS",
+    "utc": "2026-11-27T09:10Z",
+    "gpu": "NVIDIA H100 80GB HBM3 (sm90)",
+    "configuration": "speculation ON (official DFlash drafter, 15 draft tokens), cross-request prefix reuse off, prefill chunk 4096, max_num_seqs 64",
+    "workload": "low-rate-dev schedule replayed verbatim (workload_reused_from)",
+    "client": "shared grader client (grader.replay) in-process over loopback HTTP"
+  }
+}

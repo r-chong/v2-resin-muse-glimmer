@@ -1,0 +1,901 @@
+{
+  "run": {
+    "id": "ap-QSwJi5 (CPU compare job; traces from ap-9B7beryMwNjOROJeONVaHP and ap-PxWkiCZYc9xXQvM9peaCgS)",
+    "utc": "2026-11-27T16:30Z",
+    "what": "grader.parity reproduced verbatim on two stored traces: does the speculation-on reply match the engine's own speculation-off reply token for token? grader.grade returns status=speculation_parity_unverified and score=None when it does not.",
+    "schedule": "low rate 1.15 req/s, 120 requests",
+    "command": "modal run deploy/evaluate.py::spec_parity --off low-rate-dev --on low-rate-spec",
+    "protocol": "protocol.md: 'Exact token equality with the engine's own speculation-off output is not required'. The pinned grader requires it. See the 16:30 DECISIONS.md entry.",
+    "note": "on_mode reads 'off' because grader.make_trace was called with a hardcoded mode until commit 899c2b0, after this replay; the run was genuinely speculative (see results/bench-*-spec.json)."
+  },
+  "verdict": {
+    "parity_passes": false,
+    "diverging_requests": 35,
+    "compared": 120,
+    "errors": [],
+    "finish_reason_mismatches": [],
+    "off_output_tokens": 10688,
+    "on_output_tokens": 10688,
+    "identical_prefix_tokens": 8694,
+    "identical_prefix_fraction": 0.813436,
+    "first_divergence_hazard_per_token": 0.004026,
+    "protocol_reference_band": "0.0030 to 0.0042, limit 0.005"
+  },
+  "requests": [
+    {
+      "id": "dev-0000-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0001-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0002-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0003-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 92,
+      "shared_prefix_fraction": 0.4792
+    },
+    {
+      "id": "dev-0004-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0005-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 68,
+      "shared_prefix_fraction": 0.3542
+    },
+    {
+      "id": "dev-0006-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0007-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0008-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0009-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": 26,
+      "shared_prefix_fraction": 0.5417
+    },
+    {
+      "id": "dev-0010-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0011-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 167,
+      "shared_prefix_fraction": 0.8698
+    },
+    {
+      "id": "dev-0012-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 184,
+      "shared_prefix_fraction": 0.9583
+    },
+    {
+      "id": "dev-0013-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0014-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0015-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 78,
+      "shared_prefix_fraction": 0.4062
+    },
+    {
+      "id": "dev-0016-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 103,
+      "shared_prefix_fraction": 0.5365
+    },
+    {
+      "id": "dev-0017-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0018-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 167,
+      "shared_prefix_fraction": 0.8698
+    },
+    {
+      "id": "dev-0019-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0020-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0021-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0022-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0023-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 67,
+      "shared_prefix_fraction": 0.4188
+    },
+    {
+      "id": "dev-0024-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0025-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0026-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0027-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0028-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0029-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 184,
+      "shared_prefix_fraction": 0.9583
+    },
+    {
+      "id": "dev-0030-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0031-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0032-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 78,
+      "shared_prefix_fraction": 0.4062
+    },
+    {
+      "id": "dev-0033-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0034-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0035-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0036-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 118,
+      "shared_prefix_fraction": 0.7375
+    },
+    {
+      "id": "dev-0037-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0038-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0039-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0040-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0041-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0042-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0043-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0044-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0045-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 154,
+      "shared_prefix_fraction": 0.8021
+    },
+    {
+      "id": "dev-0046-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 75,
+      "shared_prefix_fraction": 0.4688
+    },
+    {
+      "id": "dev-0047-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 184,
+      "shared_prefix_fraction": 0.9583
+    },
+    {
+      "id": "dev-0048-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0049-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0050-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": 27,
+      "shared_prefix_fraction": 0.4219
+    },
+    {
+      "id": "dev-0051-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": 14,
+      "shared_prefix_fraction": 0.2188
+    },
+    {
+      "id": "dev-0052-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 136,
+      "shared_prefix_fraction": 0.85
+    },
+    {
+      "id": "dev-0053-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0054-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0055-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 93,
+      "shared_prefix_fraction": 0.5813
+    },
+    {
+      "id": "dev-0056-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0057-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0058-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 190,
+      "shared_prefix_fraction": 0.9896
+    },
+    {
+      "id": "dev-0059-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0060-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0061-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0062-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 68,
+      "shared_prefix_fraction": 0.3542
+    },
+    {
+      "id": "dev-0063-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0064-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 154,
+      "shared_prefix_fraction": 0.8021
+    },
+    {
+      "id": "dev-0065-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0066-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0067-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0068-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 78,
+      "shared_prefix_fraction": 0.4062
+    },
+    {
+      "id": "dev-0069-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0070-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": 28,
+      "shared_prefix_fraction": 0.4375
+    },
+    {
+      "id": "dev-0071-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0072-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 68,
+      "shared_prefix_fraction": 0.3542
+    },
+    {
+      "id": "dev-0073-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0074-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0075-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0076-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 118,
+      "shared_prefix_fraction": 0.7375
+    },
+    {
+      "id": "dev-0077-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0078-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": 36,
+      "shared_prefix_fraction": 0.5625
+    },
+    {
+      "id": "dev-0079-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 167,
+      "shared_prefix_fraction": 0.8698
+    },
+    {
+      "id": "dev-0080-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0081-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0082-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0083-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0084-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0085-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0086-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 184,
+      "shared_prefix_fraction": 0.9583
+    },
+    {
+      "id": "dev-0087-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0088-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0089-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0090-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0091-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0092-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0093-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0094-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 108,
+      "shared_prefix_fraction": 0.5625
+    },
+    {
+      "id": "dev-0095-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 75,
+      "shared_prefix_fraction": 0.4688
+    },
+    {
+      "id": "dev-0096-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0097-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0098-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0099-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0100-long_multi_turn",
+      "off_tokens": 64,
+      "on_tokens": 64,
+      "finish_reason_match": true,
+      "first_divergence": 28,
+      "shared_prefix_fraction": 0.4375
+    },
+    {
+      "id": "dev-0101-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0102-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 141,
+      "shared_prefix_fraction": 0.8812
+    },
+    {
+      "id": "dev-0103-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0104-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0105-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0106-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0107-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0108-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0109-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0110-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0111-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": 93,
+      "shared_prefix_fraction": 0.5813
+    },
+    {
+      "id": "dev-0112-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0113-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0114-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0115-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0116-math",
+      "off_tokens": 160,
+      "on_tokens": 160,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0117-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    },
+    {
+      "id": "dev-0118-chat",
+      "off_tokens": 192,
+      "on_tokens": 192,
+      "finish_reason_match": true,
+      "first_divergence": 103,
+      "shared_prefix_fraction": 0.5365
+    },
+    {
+      "id": "dev-0119-function_call",
+      "off_tokens": 48,
+      "on_tokens": 48,
+      "finish_reason_match": true,
+      "first_divergence": null
+    }
+  ]
+}

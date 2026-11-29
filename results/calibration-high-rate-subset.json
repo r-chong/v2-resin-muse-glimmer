@@ -1,0 +1,88 @@
+{
+  "gate": "teacher-forced BF16 token gate",
+  "source": "grader.calibrate against the pinned HF BF16 reference (c4c4605f961877852b89b97478536bb3a26b6fd1)",
+  "run": "ap-jBP3Rkl4afkTstfy7APwgU",
+  "schedule": "high rate 4.5 req/s, 21-request subset (stride 12) of the 242-request development schedule",
+  "limits": {
+    "max_mismatch_rate": 0.005,
+    "max_request_mismatch_rate": 0.1,
+    "protocol_note": "protocol.md: overall mismatch rate at most 0.5%; for each reply of 50 or more generated tokens, at most 10%. Trusted vLLM and SGLang replays measured 0.30% to 0.42% overall."
+  },
+  "all_traces_pass": true,
+  "traces": [
+    {
+      "engine": "muse-resin-high-rate-chunk1024",
+      "mode": "off",
+      "trace_sha256": "c580988e3aad1f27008d06e95428339c3b5e7c57e728015b803339a59281df5c",
+      "mismatch_rate": 0.002173913043478261,
+      "worst_request_mismatch_rate": 0.015625,
+      "overall_limit": 0.005,
+      "per_request_limit": 0.1,
+      "headroom_vs_overall_limit": 0.002826,
+      "passes_bf16_gate": true,
+      "configuration": "speculation OFF, prefix reuse OFF (headline engine-only configuration)",
+      "mode_field_note": "the trace's own `mode` field reads 'off' for every row: grader.make_trace was called with a hardcoded mode until commit 899c2b0, after these replays. Read `configuration` instead; the token IDs are genuine.",
+      "generated_tokens": 1840,
+      "mismatching_tokens": 4,
+      "poisson_95ci_on_rate": [
+        4e-05,
+        0.0043
+      ]
+    },
+    {
+      "engine": "muse-resin-high-rate-spec",
+      "mode": "off",
+      "trace_sha256": "3e72e14fd3c1c2c95189a9286969e2d3813a34708ae6fefe7d4bf16515e72371",
+      "mismatch_rate": 0.002173913043478261,
+      "worst_request_mismatch_rate": 0.015625,
+      "overall_limit": 0.005,
+      "per_request_limit": 0.1,
+      "headroom_vs_overall_limit": 0.002826,
+      "passes_bf16_gate": true,
+      "configuration": "speculation ON, 15 DFlash draft tokens, prefix reuse OFF",
+      "mode_field_note": "the trace's own `mode` field reads 'off' for every row: grader.make_trace was called with a hardcoded mode until commit 899c2b0, after these replays. Read `configuration` instead; the token IDs are genuine.",
+      "generated_tokens": 1840,
+      "mismatching_tokens": 4,
+      "poisson_95ci_on_rate": [
+        4e-05,
+        0.0043
+      ]
+    },
+    {
+      "engine": "muse-resin-high-rate-reuse-v2",
+      "mode": "off",
+      "trace_sha256": "0827f19e35846bb80c9a03df0ce2c95a92449d90be889461830b2e1fc9b28de9",
+      "mismatch_rate": 0.0016304347826086956,
+      "worst_request_mismatch_rate": 0.015625,
+      "overall_limit": 0.005,
+      "per_request_limit": 0.1,
+      "headroom_vs_overall_limit": 0.00337,
+      "passes_bf16_gate": true,
+      "configuration": "speculation OFF, cross-request prefix reuse ON",
+      "mode_field_note": "the trace's own `mode` field reads 'off' for every row: grader.make_trace was called with a hardcoded mode until commit 899c2b0, after these replays. Read `configuration` instead; the token IDs are genuine.",
+      "generated_tokens": 1840,
+      "mismatching_tokens": 3,
+      "poisson_95ci_on_rate": [
+        0.0,
+        0.00348
+      ]
+    }
+  ],
+  "reference_runtime": {
+    "checkpoint_revision": "cec94fcfd6512f2cfe708138c32533b346ea4f69",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.19.0",
+    "device": "cuda:0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "dtype": "bfloat16"
+  },
+  "accelerate": "1.13.0",
+  "traces_calibrated": [
+    "high-rate-chunk1024-subset",
+    "high-rate-spec-subset",
+    "high-rate-reuse-v2-subset"
+  ],
+  "workload_sha256": "cc9b156233ba3114ee993f7b148c0b2f1322a7e0b24b0816d6bf7d6291dd7eee",
+  "caveat": "THIS SUBSET DOES NOT CERTIFY THE GATE. 21 requests carry 1,840 generated tokens and the verdicts rest on 4, 4 and 3 mismatching tokens. The point estimates are comfortably inside the 0.5% limit \u2014 0.217% for both scored configurations \u2014 but the Poisson 95% interval on four events reaches 0.43%, so the margin is not as solid as the point estimate looks. results/calibration-high-rate-full-off.json measures the full 242-request speculation-off trace.",
+  "worst_request_note": "Every trace's worst reply is 1 mismatching token in 64 = 0.015625, against a 0.10 per-reply limit. The overall rate is the binding constraint, not the per-reply rule."
+}

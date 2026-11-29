@@ -1,0 +1,62 @@
+{
+  "label": "high-rate-chunk1024",
+  "kernels": {
+    "abi": "v1-h100-sm90a-py312-cuda13.3.1-torch2.15.0cu132-fi0.7.1-triton3.9.0",
+    "flashinfer_modules_restored": "5",
+    "flashinfer_modules_published": "5"
+  },
+  "load_seconds": 34.25,
+  "model_gib": 51.89,
+  "cache_slabs": 8299,
+  "cache_gib": 19.76,
+  "graph_seconds": 2.99,
+  "workload_reused_from": "/out/workloads/high-rate-dev.json",
+  "workload_sha256": "05bd7d13d0ed0122567cf503c8341896422727ba459d0d2c4f487242dcf783b8",
+  "workload": {
+    "requests": 242,
+    "categories": {
+      "chat": 42,
+      "function_call": 144,
+      "math": 29,
+      "long_multi_turn": 27
+    },
+    "window_s": 51.52,
+    "offered_rate": 4.697,
+    "prompt_tokens_total": 173181,
+    "prompt_tokens_min": 72,
+    "prompt_tokens_median": 78,
+    "prompt_tokens_max": 8839,
+    "max_tokens_total": 21344
+  },
+  "replay_seconds": 55.828,
+  "trace_path": "/out/traces/high-rate-chunk1024.json",
+  "summary": {
+    "errors": [],
+    "measured": 242,
+    "output_tokens": 21344,
+    "ttft_ms": {
+      "mean": 175.56,
+      "p50": 64.37,
+      "p90": 512.36,
+      "p99": 1117.21
+    },
+    "tpot_ms": {
+      "mean": 45.11,
+      "p50": 42.83,
+      "p90": 65.44,
+      "p99": 83.39
+    },
+    "normalized_latency_geomean": 0.8884,
+    "share_meeting_targets": 0.6322
+  },
+  "engine_metrics": "<resin._resin.EngineMetrics object at 0x2b4bf8c0>",
+  "prefix_cache_stats": null,
+  "run": {
+    "id": "ap-0ocel3M08BsO9iOXdHovi8",
+    "utc": "2026-11-27T08:52Z",
+    "gpu": "NVIDIA H100 80GB HBM3 (sm90)",
+    "configuration": "speculation off, cross-request prefix reuse off, prefill chunk 1024 (committed default), max_batch_tokens 2048, max_num_seqs 64",
+    "workload": "high-rate-dev schedule replayed verbatim (workload_reused_from)",
+    "client": "shared grader client (grader.replay) in-process over loopback HTTP"
+  }
+}

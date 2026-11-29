@@ -1,0 +1,96 @@
+{
+  "question": "Two readings of the DFlash drafter's contract are plausible from the checkpoint alone; both change only draft quality, never a served token.",
+  "readings": {
+    "target_layer_ids": "'layer-index' exports the outputs of 0-based target layers 1,13,25,37,49; 'tuple-index' treats them as transformers hidden_states indices, whose entry k is the output of layer k-1.",
+    "noise_embeds": "'raw' feeds the target's unnormalized embedding rows; 'normed' feeds them through the weightless embedding RMS norm, which is what the reference's get_input_embeddings() returns."
+  },
+  "method": "One H100, one loaded checkpoint and drafter. Each variant clears the drafter context ring and regenerates the same 64-token fixture continuation, so only the conditioning changes.",
+  "run": {
+    "id": "ap-see ENGINEERING_LOG",
+    "utc": "2026-11-27T09:10Z",
+    "gpu": "NVIDIA H100 80GB HBM3 (sm90)",
+    "draft_tokens": 15,
+    "drafter_context_tokens": 1024
+  },
+  "variants": [
+    {
+      "layers": "layer-index",
+      "exported_layers": [
+        1,
+        13,
+        25,
+        37,
+        49
+      ],
+      "embedding": "raw",
+      "acceptance_rate": 0.5429,
+      "tokens_per_block": 9.143,
+      "tokens_per_second": 182.0,
+      "matches_baseline": true
+    },
+    {
+      "layers": "tuple-index",
+      "exported_layers": [
+        0,
+        12,
+        24,
+        36,
+        48
+      ],
+      "embedding": "raw",
+      "acceptance_rate": 0.4667,
+      "tokens_per_block": 8.0,
+      "tokens_per_second": 113.2,
+      "matches_baseline": true
+    },
+    {
+      "layers": "tuple-index",
+      "exported_layers": [
+        0,
+        12,
+        24,
+        36,
+        48
+      ],
+      "embedding": "normed",
+      "acceptance_rate": 0.1579,
+      "tokens_per_block": 3.368,
+      "tokens_per_second": 82.3,
+      "matches_baseline": true
+    },
+    {
+      "layers": "layer-index",
+      "exported_layers": [
+        1,
+        13,
+        25,
+        37,
+        49
+      ],
+      "embedding": "normed",
+      "acceptance_rate": 0.1533,
+      "tokens_per_block": 3.3,
+      "tokens_per_second": 61.0,
+      "matches_baseline": true
+    }
+  ],
+  "chosen": {
+    "layers": "layer-index",
+    "exported_layers": [
+      1,
+      13,
+      25,
+      37,
+      49
+    ],
+    "embedding": "raw",
+    "acceptance_rate": 0.5429,
+    "tokens_per_block": 9.143,
+    "tokens_per_second": 182.0,
+    "matches_baseline": true
+  },
+  "correctness": {
+    "every_variant_matched_target_only_tokens": true,
+    "note": "Exact verification makes the emitted tokens target-greedy, so conditioning quality moves the acceptance rate and the speed, not the output. That is the invariant this table demonstrates."
+  }
+}

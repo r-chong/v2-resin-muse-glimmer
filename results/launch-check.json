@@ -1,0 +1,161 @@
+{
+  "run": {
+    "id": "ap-p4euzqdTiHp1jLbXeMmDHY",
+    "utc": "2026-11-27T16:18Z",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "what": "Runs each scored configuration's documented launch command from SUBMISSION.md verbatim as a subprocess, waits on /health, then replays /shared/fixtures/development-smoke.json through the grader's own streaming client and checks the served tokens, text, finish reason and usage against the fixture's verified reference.",
+    "why": "Every other GPU job in this repository builds the runner and the HTTP server in-process. `python -m muse.launch` is what the host is told to run, and it had never been executed end to end.",
+    "command": "modal run deploy/launch_check.py",
+    "first_attempt": "ap-MkqSezVMsYsEFi9xODV5GI \u2014 failed on a bug in this check, not the server: /metrics serves Prometheus text and the harness parsed every endpoint as JSON."
+  },
+  "summary": {
+    "draft_tokens=0": "ok",
+    "draft_tokens=15": "ok"
+  },
+  "configurations": [
+    {
+      "draft_tokens": 0,
+      "prefix_cache": false,
+      "kernels": {
+        "abi": "v1-h100-sm90a-py312-cuda13.3.1-torch2.15.0cu132-fi0.7.1-triton3.9.0",
+        "flashinfer_modules_restored": "5"
+      },
+      "command": "/usr/local/bin/python -m muse.launch --checkpoint /ckpt/Muse-Glimmer-30B/cec94fcfd6512f2cfe708138c32533b346ea4f69 --port 8000 --no-prefix-cache",
+      "startup_seconds": 44.1,
+      "health": {
+        "status": "ok",
+        "model": "muse-grading",
+        "uptime_s": 0.72,
+        "requests": 0,
+        "active": 0,
+        "prefix_cache": false
+      },
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "/__modal/volumes/vo-Hc0SsC6GcsV7AuPa75TZLg/Muse-Glimmer-30B/cec94fcfd6512f2cfe708138c32533b346ea4f69",
+            "object": "model",
+            "owned_by": "muse-glimmer-resin"
+          },
+          {
+            "id": "muse-glimmer-30b",
+            "object": "model",
+            "owned_by": "muse-glimmer-resin"
+          },
+          {
+            "id": "muse-grading",
+            "object": "model",
+            "owned_by": "muse-glimmer-resin"
+          }
+        ]
+      },
+      "metrics": {
+        "status": 200,
+        "head": "muse_requests_total 0\nmuse_active_requests 0\nmuse_ready_requests 0\nmuse_cache_free_slabs 8334\n"
+      },
+      "reset_prefix_cache": {
+        "success": true
+      },
+      "fixture_replay": {
+        "contract": "ok",
+        "token_ids": [
+          328,
+          19669,
+          200023,
+          45,
+          112424,
+          7790,
+          220,
+          30,
+          91316,
+          323,
+          10950,
+          26653,
+          341,
+          6722,
+          511,
+          2639
+        ],
+        "token_match": true,
+        "text_match": true,
+        "finish_reason": "length",
+        "usage_match": true,
+        "error": null
+      },
+      "status": "ok"
+    },
+    {
+      "draft_tokens": 15,
+      "prefix_cache": false,
+      "kernels": {
+        "abi": "v1-h100-sm90a-py312-cuda13.3.1-torch2.15.0cu132-fi0.7.1-triton3.9.0",
+        "flashinfer_modules_restored": "5"
+      },
+      "command": "/usr/local/bin/python -m muse.launch --checkpoint /ckpt/Muse-Glimmer-30B/cec94fcfd6512f2cfe708138c32533b346ea4f69 --port 8000 --no-prefix-cache --drafter /ckpt/Muse-Glimmer-30B-assistant/c676cce91658f9568aaf264a416211e2782735b7 --speculative-draft-tokens 15",
+      "startup_seconds": 36.0,
+      "health": {
+        "status": "ok",
+        "model": "muse-grading",
+        "uptime_s": 0.511,
+        "requests": 0,
+        "active": 0,
+        "prefix_cache": false
+      },
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "/__modal/volumes/vo-Hc0SsC6GcsV7AuPa75TZLg/Muse-Glimmer-30B/cec94fcfd6512f2cfe708138c32533b346ea4f69",
+            "object": "model",
+            "owned_by": "muse-glimmer-resin"
+          },
+          {
+            "id": "muse-glimmer-30b",
+            "object": "model",
+            "owned_by": "muse-glimmer-resin"
+          },
+          {
+            "id": "muse-grading",
+            "object": "model",
+            "owned_by": "muse-glimmer-resin"
+          }
+        ]
+      },
+      "metrics": {
+        "status": 200,
+        "head": "muse_requests_total 0\nmuse_active_requests 0\nmuse_ready_requests 0\nmuse_cache_free_slabs 5501\n"
+      },
+      "reset_prefix_cache": {
+        "success": true
+      },
+      "fixture_replay": {
+        "contract": "ok",
+        "token_ids": [
+          328,
+          19669,
+          200023,
+          45,
+          112424,
+          7790,
+          220,
+          30,
+          91316,
+          323,
+          10950,
+          26653,
+          341,
+          6722,
+          511,
+          2639
+        ],
+        "token_match": true,
+        "text_match": true,
+        "finish_reason": "length",
+        "usage_match": true,
+        "error": null
+      },
+      "status": "ok"
+    }
+  ]
+}
