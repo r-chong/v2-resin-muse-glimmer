@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "muse-glimmer-resin"
+name = "v2-resin-muse-glimmer"
 version = "0.1.0"
 description = "Muse Glimmer 30B BF16 inference runner and streaming server built on Resin"
 readme = "README.md"
