@@ -78,14 +78,11 @@ Funding:
 - two claude $20 accounts
 - modal self-funded ($300). NOTE: I am actively seeking compute grants.
 
-HLS method, results, 0.92× engine-only / 1.91× total, agent failure patterns	HLS launch post: Introducing Humanity's Last System (Nov 20, 2026). Add hlsbench.com/traces if you quote individual runs
-Related work on agent-built serving	VibeServe (arXiv 2605.06068): linked from the HLS post; I haven't read it, so read it before citing
-SGLang Muse support, DFlash, "runs on a single H100"	LMSYS blog, Aug 10, 2026. For the support itself, the merged PR sgl-project/sglang#34262
-Resin	github.com/ekzhang/resin and the pinned commit 1fe19de
-Model	Muse Glimmer 30B paper (arXiv 2610.24628) and the checkpoint at revision cec94fc
-vLLM baseline	vLLM 0.34.0, and your own measurement in this repo
+HLS launch post: Introducing Humanity's Last System (Nov 20, 2026). hlsbench.com/trace
+Related work on agent-built serving	VibeServe (arXiv 2605.06068)
+SGLang Muse support, DFlash, "runs on a single H100"	LMSYS blog, Aug 10, 2026. 
 
-For more information about HLS, please see their original post
+For more information about HLS, please see their original post.
 
 ## License
 
