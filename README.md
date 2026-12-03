@@ -21,112 +21,27 @@ against the two vLLM replays, so 1.0 means vLLM parity. Cross-request prefix
 reuse was off throughout. Every condition passed the teacher-forced BF16
 token gate (overall mismatch at most 0.5 %).
 
-| Speculation | 1.15 req/s | 4.5 req/s |
-| --- | --- | --- |
-| Off | 0.889x | 0.040x |
-| DFlash, 15 draft tokens (both engines) | **1.170x** | 0.521x |
+
+| | |
+|---|---|
+| <img width="450" alt="ttft" src="https://github.com/user-attachments/assets/7dc9a277-4301-4230-99cc-27add5015f55" /> | <img width="450" alt="decode-step-time-vs-load" src="https://github.com/user-attachments/assets/52ed980f-f21b-4ca1-bb09-c3468eeb688c" /> |
 
 At light load the engine's time to first token beats vLLM's. Its time per
 output token is about 25 % higher without speculation.
 
 The 4.5 req/s collapse is mostly a configuration limit, not a Resin limit.
 `--max-num-seqs` defaults to 64, which caps decode throughput at roughly 1.4k
-tokens/s on this model. That is about half of what the held-out schedule
-demands, so the waiting queue grows for the whole replay. The default was tuned
-on a development workload with about 7.5x shorter outputs. Raise it, within KV
-memory, before serving heavy traffic.
-
-## Install
-
-Linux, CUDA 13.x, Python 3.12, and Rust 1.95 or newer (Resin's core crate needs
-it). To get the exact stack the results used:
-
-```bash
-scripts/build_env.sh
-```
-
-That script installs `deploy/common-stack.lock` with hashes, the FlashInfer
-prebuilt kernels, Resin from git, and then this package with `--no-deps`.
-`deploy/image.py` builds the same stack as a Modal image.
-
-For development, a plain install resolves loose versions instead:
-
-```bash
-pip install -e ".[test]"
-```
-
-## Serve
-
-`$CHECKPOINT` must be a local directory named for the checkpoint revision.
-
-```bash
-# speculation off
-muse-serve --checkpoint "$CHECKPOINT" --port 8000 --no-prefix-cache
-```
-
-```bash
-# DFlash speculation, 15 draft tokens
-muse-serve --checkpoint "$CHECKPOINT" --drafter "$DRAFTER" \
-  --speculative-draft-tokens 15 --port 8000 --no-prefix-cache
-```
-
-`$DRAFTER` is `meta-models/Muse-Glimmer-30B-assistant` at
-`c676cce91658f9568aaf264a416211e2782735b7`, also in a directory named for its
-revision. `python -m muse.launch` works too.
-
-| Flag | Default | Purpose |
-| --- | --- | --- |
-| `--context-length` | 32768 | Prompt plus output budget |
-| `--max-num-seqs` | 64 | Concurrent requests and the decode graph catalog cap (see Results) |
-| `--prefill-chunk-size` | 1024 | Chunked-prefill tokens per step |
-| `--max-batch-tokens` | 2048 | Prefill tokens per step across requests |
-| `--static-memory-fraction` | 0.93 | VRAM fraction for weights and cache |
-| `--cuda-graph-decode` | `full` | Graphed decode; `disabled` for debugging |
-| `--speculative-draft-tokens` | 0 | DFlash draft tokens per step |
-| `--drafter` | `$MUSE_DRAFTER` | Local DFlash drafter directory |
-| `--drafter-context-tokens` | 1024 | Per-sequence target hidden states the drafter may read |
-| `--prefix-cache` / `--no-prefix-cache` | off | Cross-request prefix reuse through Resin's prefix cache |
-
-### Interface
-
-- **`POST /v1/completions`** with model `muse-grading`, a token-ID array in
-  `prompt`, and `stream=true`. It returns `text/event-stream` in this order:
-  1. a `prompt_token_ids` echo;
-  2. one event per generated token, with `token_ids` and text;
-  3. a finishing event with `finish_reason` and `usage`;
-  4. `data: [DONE]`.
-- **`POST /reset_prefix_cache`** drops reusable prefixes.
-- **Other endpoints:** `GET /health`, `GET /v1/models` and `GET /metrics`.
+tokens/s on this model. This was a choice of the model, and I did not intervene. I am investigating why it imposed that constraint upon itself
 
 ## Known limits
 
 - **Speculation is greedy only.** A request with `temperature > 0` makes its
   batch fall back to target-only decode.
-- **Speculative verification runs eagerly.** It goes through Resin's ragged
-  prefill path, so speculation-on decode has no CUDA graphs. Speculation-off
-  keeps graphed decode.
+- **Speculative verification runs eagerly.** We default to Resin's ragged
+  prefill path, so speculation-on decode has no CUDA graphs.
 - **Speculative output is not bit-identical to target-only output.** Greedy
   speculative and target-only tokens diverge on about 0.2–0.4 % of tokens.
-  Verification uses different kernel shapes, which changes BF16 accumulation
-  order. Each mode passes the BF16 reference gate on its own.
-- **No media input.** The vision tower is not loaded; prompts are token IDs
-  only.
-
-## Tests
-
-```bash
-python -m pytest -q
-```
-
-The GPU-dependent tests skip when Resin's extension or torch is missing.
-
-The Modal apps in `deploy/` need a Modal account and the checkpoint on a
-volume:
-- `probe`, `serve`, `decode_profile`, `drafter_probe` and `audit` stand alone.
-- `smoke`, `launch_check`, `evaluate` and `speculate_check` replay through the
-  Muse grader's streaming client and its development fixture, which are not
-  part of this repository. Point `MUSE_GRADER_DIR` and `MUSE_SMOKE_FIXTURE` at
-  local copies.
+- **No media input.** Solely tested on text-only.
 
 ## Provenance
 
@@ -135,6 +50,42 @@ working only from Resin itself, the allowed kernel libraries, papers and the
 model card. `docs/arena/` keeps that session's decision log, engineering log
 and original submission notes unchanged. `results/` holds the development
 measurements they cite.
+
+
+Hours per arm: 6
+
+Upstream Resin does NOT currently contain an example for Muse Glimmer. PR open for review!
+
+SGLang didn't have a H100 launch command and no H100 numbers, while every other GPU has a benchmark table
+
+Model information:
+Muse is a 30B dense model, about 60 GB in BF16, on an 80 GB H100. I did not test multi-GPU parallelism for lack of control to tell whether a gap came from the framework or from the parallelism code.
+
+agent's training cutoffs:
+Opus 5.5's cutoff (June 2026) is before Resin's public repo appeared (Aug 2026)
+
+Cannot use vLLM, SGLang and TensorRT-LLM via pip imports, nor their model files, schedulers, kernels, nor reading their Muse model code or configs (i.e., SGLang's Muse PR), nor running them as a backend behind your own API
+
+I allowed FlashInfer and FlashAttention (kernel libraries), PyTorch, Triton, CUDA, plain Python packages, Hugging Face Transformers' Muse code, only as a test reference & never in the serving path, arxiv papers, blog posts, and the model card
+
+This was enforced by:
+The rule is written into each arm's brief and AGENTS.md. This only works if the agent follows it.
+None of the three engines is in the arm's container image. An agent would have to install one deliberately.
+
+Is it fair to use speculative decoding? IMO yes, HLS's best engine needed speculative decoding, and stock vLLM doesn't turn it on by default, so it's the most obvious way to beat vLLM. Muse Glimmer has a published drafter, and Resin supports MTP heads, DSpark, and separate draft checkpoints.
+
+Funding:
+- two claude $20 accounts
+- modal self-funded ($300). NOTE: I am actively seeking compute grants.
+
+HLS method, results, 0.92× engine-only / 1.91× total, agent failure patterns	HLS launch post: Introducing Humanity's Last System (Nov 20, 2026). Add hlsbench.com/traces if you quote individual runs
+Related work on agent-built serving	VibeServe (arXiv 2605.06068): linked from the HLS post; I haven't read it, so read it before citing
+SGLang Muse support, DFlash, "runs on a single H100"	LMSYS blog, Aug 10, 2026. For the support itself, the merged PR sgl-project/sglang#34262
+Resin	github.com/ekzhang/resin and the pinned commit 1fe19de
+Model	Muse Glimmer 30B paper (arXiv 2610.24628) and the checkpoint at revision cec94fc
+vLLM baseline	vLLM 0.34.0, and your own measurement in this repo
+
+For more information about HLS, please see their original post
 
 ## License
 
